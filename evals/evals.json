@@ -1,0 +1,29 @@
+{
+  "skill_name": "training-outline-designer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "rich-brief-exec-briefing",
+      "prompt": "I have a 60-minute slot at SAPPHIRE next month — exec briefing on 'Enterprise AI Adoption Patterns That Actually Stick'. Audience: ~40 CIOs and Chief Transformation Officers from manufacturing and CPG SAP customers, mostly EU, mixed AI fluency (some have rolled out copilots, some are still piloting). They've been in 8 hours of sessions already by the time I take the stage. Objectives: I want them to leave able to (1) classify their own AI initiatives into 3 archetypes, (2) diagnose why most stall, and (3) commit to one specific intervention in their next steering committee. In-person, big room, no breakouts possible.",
+      "expected_output": "Markdown outline with all required sections, accurate time budget summing to 60 min, 3 objectives mapped to Bloom's verbs, framework choice justified once, slide plan grammar followed, PPTx handoff section present and specific. Should NOT ask clarifying questions — brief is rich.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "sparse-brief-must-ask",
+      "prompt": "Doing a workshop on prompt engineering for a university class next week. Help me design it.",
+      "expected_output": "Should ask a single batched message of clarifying questions covering the critical fields (duration, cohort size, audience composition, expertise level, format, primary objective). Should NOT just invent a generic outline.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "expertise-mismatch-workshop",
+      "prompt": "Half-day hands-on workshop — 'Building production-grade RAG on SAP data'. 18 participants, mix of SAP solution architects (deep SAP, light AI) and AI engineers from partner firms (deep AI, light SAP). Need them building together. They have laptops, BTP access, and a sandbox tenant. Half-day = 3.5 hours including breaks. The goal is each pair leaves with a working prototype and a shared mental model of where SAP context changes the standard RAG recipe.",
+      "expected_output": "Markdown outline that explicitly addresses the heterogeneous expertise (e.g., paired pairings, asymmetric roles, deliberate knowledge-bridging activity). Should choose Kolb or experiential framework given hands-on. Time budget accounts for breaks. Slide plan is lighter than lecture (workshop), with materials/handouts called out for the build.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
