@@ -5,6 +5,18 @@ description: Designs a polished, instructionally-grounded training outline in ma
 
 # Training Outline Designer
 
+## Read user memory FIRST
+
+Before doing anything else — before parsing the brief, before asking questions, before drafting — read these files in order:
+
+1. `memory/user-preferences.md` — persistent preferences for format, voice, required sections, defaults.
+2. `memory/corrections.md` — facts the user has previously corrected. **Never** repeat these errors.
+3. `memory/templates/` — list contents. If one of the templates matches the session type the user is asking about (by filename), prefer it over the canonical structure in `references/output-template.md`.
+
+Treat memory as overrides on everything else in this skill. If a memory entry contradicts a default, the memory wins.
+
+If `memory/` doesn't exist yet (e.g. fresh install), proceed with the canonical defaults — but create the directory and starter files the first time you write a correction or preference.
+
 ## Purpose
 
 Turn an opportunity brief into a teachable, well-paced training outline that:
@@ -193,6 +205,43 @@ By the end of this session, participants will be able to:
 - **Activity tokenism.** Don't bolt on a poll just to claim interactivity — tie every active-learning moment to a specific objective.
 - **Slide plans that are really just sub-bullets.** Each slide should earn its place; if a module's slide plan has 14 slides for a 15-min block, you've over-fragmented.
 - **Missing the executive close.** For exec audiences especially, the last 5 minutes is the most important. Plan it deliberately.
+
+## When the user corrects you or gives a new preference
+
+The user (Ray) treats this skill as a living one. Listen during every conversation — not just after a draft — for signals that something should be remembered for next time. When you hear one, write to the appropriate memory file *before* (or alongside) continuing the task.
+
+### Triggers and where they go
+
+| Signal phrase / pattern | File to update |
+|---|---|
+| "Remember…" / "From now on…" / "Always…" / "Never…" | `memory/user-preferences.md` |
+| "I prefer…" / "Don't include [X]" / "Add [X] to every…" | `memory/user-preferences.md` |
+| "Actually X is Y" / "That's wrong, it's…" / "No, [fact]…" | `memory/corrections.md` |
+| User pastes or uploads a template with "use this format" or similar | `memory/templates/<descriptive-name>.md` |
+| User corrects a specific fact about a framework, organisation, customer, product | `memory/corrections.md` |
+| User changes the default for an inferred field (tone, language, audience-type default) | `memory/user-preferences.md` |
+
+### Write protocol
+
+1. **Read the file first.** Don't overwrite — append to the right section.
+2. **Add an ISO-dated entry** in the conventions defined in `memory/README.md`:
+   - Preferences: `- 2026-05-31: <specific preference> — <one-line rationale if non-obvious>`
+   - Corrections: `- 2026-05-31: <corrected truth> (was: <what the skill had wrong>)`
+3. **Be specific.** "Use markdown tables for time budgets" beats "format better". "SAP's S/4HANA Cloud and S/4HANA on-premise are different products" beats "be careful about SAP".
+4. **Confirm to the user** what you wrote and where, so they can edit immediately if it's wrong. A single sentence suffices: *"Noted in `memory/user-preferences.md` under Required sections: always include a Pre-work section for sessions over 60 min."*
+5. **If the skill lives in a git repo**, mention they may want to commit the change. Do NOT auto-commit — that's the user's decision.
+6. **If a new entry contradicts an existing one**, keep both and add `(supersedes <YYYY-MM-DD> entry)` to the new one. The user may want the older context.
+
+### When to ask before writing
+
+Sometimes a correction is ambiguous — "always include pre-work" could mean for every session, only multi-day ones, only when there's a build component. If you can't tell, ask **one** clarifying question before writing. Getting memory wrong is worse than not writing it, but bombarding the user with meta-questions about every minor preference is also wrong. Use judgement; default toward asking when stakes are high (a correction that would change every future outline) and writing immediately when stakes are low (a one-off voice preference).
+
+### When NOT to write to memory
+
+- One-off requests for a single session ("for this one, make it more playful") — that's a per-session adjustment, not a persistent preference.
+- The user thinking out loud or being self-critical ("I'm probably wrong but…") — wait for a firm correction.
+- Information already in memory — don't duplicate.
+- Things that contradict known facts or the user's safety/integrity — push back instead of recording.
 
 ## Iteration with the user
 

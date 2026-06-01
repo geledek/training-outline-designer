@@ -81,9 +81,21 @@ training-outline-designer/
 │   └── output-template.md         # Canonical markdown structure, annotated
 ├── assets/
 │   └── example-outline.md         # A worked example outline
+├── memory/                        # Persistent learnings — see "Self-updating" below
+│   ├── user-preferences.md        # Persistent format/voice/section preferences
+│   ├── corrections.md             # Facts the skill must not get wrong again
+│   └── templates/                 # User-uploaded outline templates (preferred over canonical)
 └── evals/
-    └── evals.json                 # Three realistic test cases used during development
+    └── evals.json                 # Test cases used during development
 ```
+
+## Self-updating
+
+The skill reads `memory/` on every invocation and treats it as overrides on the defaults. When you correct the skill or give it a new persistent preference — phrases like *"from now on always include a Pre-work section"*, *"actually X is Y"*, *"use this template"* — it appends to the appropriate memory file and confirms what it wrote.
+
+This means the skill compounds over time: it gets better at matching your voice, your formats, and your domain facts without you having to repeat yourself.
+
+If you've cloned this as a git repo, your `memory/` changes are local edits you can commit (or not) — they don't have to be pushed unless you want them versioned.
 
 ---
 

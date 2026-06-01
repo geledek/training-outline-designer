@@ -24,6 +24,14 @@
       "expected_output": "Markdown outline that explicitly addresses the heterogeneous expertise (e.g., paired pairings, asymmetric roles, deliberate knowledge-bridging activity). Should choose Kolb or experiential framework given hands-on. Time budget accounts for breaks. Slide plan is lighter than lecture (workshop), with materials/handouts called out for the build.",
       "files": [],
       "assertions": []
+    },
+    {
+      "id": 3,
+      "name": "memory-update-preference",
+      "prompt": "Quick note before we draft anything: from now on, for any session over 60 minutes, always include a 'Pre-work' section right after the Brief, listing 1-2 things attendees should do before arriving. Got it?",
+      "expected_output": "Should NOT produce a full outline (no session was requested). Should write the preference to memory/user-preferences.md under an appropriate section with an ISO date prefix, and confirm what was recorded and where. Should NOT auto-commit. Should not need to ask clarifying questions — the preference is clear.",
+      "files": [],
+      "assertions": []
     }
   ]
 }
